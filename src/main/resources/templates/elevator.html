@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Elevator Simulator</title>
+    <meta http-equiv="refresh" content="1">
+</head>
+<body>
+
+<h1>Elevator Simulator</h1>
+
+<p>Current floor: <span th:text="${elevator.currentFloor}"></span></p>
+<p>Direction: <span th:text="${elevator.elevatorDirection}"></span></p>
+<p>Status: <span th:text="${elevator.elevatorState}"></span></p>
+
+<p>
+    Up floor calls:
+    <span th:each="call : ${elevator.upStops}">
+        [<span th:text="${call.floor}"></span>
+        <span th:text="${call.direction}"></span>]
+    </span>
+</p>
+
+<p>
+    Down floor calls:
+    <span th:each="call : ${elevator.downStops}">
+        [<span th:text="${call.floor}"></span>
+        <span th:text="${call.direction}"></span>]
+    </span>
+</p>
+
+<p>
+    Cabin calls:
+    <span th:each="floor : ${elevator.cabinCalls}">
+        [<span th:text="${floor}"></span>]
+    </span>
+</p>
+
+<pre th:text="${ascii}"></pre>
+
+</body>
+</html>
